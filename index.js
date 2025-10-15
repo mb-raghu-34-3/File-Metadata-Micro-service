@@ -3,13 +3,13 @@ var cors = require('cors');
 require('dotenv').config()
 const multer = require('multer');
 const path = require('path');
-app.use('/public', express.static(path.join(process.cwd(), 'public')));
 
 var app = express();
 const storage = multer.memoryStorage();
 const upload = multer({ storage: storage });
 
 app.use(cors());
+app.use('/public', express.static(path.join(process.cwd(), 'public')));
 
 app.get('/', function (req, res) {
   res.sendFile(process.cwd() + '/views/index.html');
